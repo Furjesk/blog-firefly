@@ -85,7 +85,7 @@ export const fontsList: FontDefinition[] = [
 
 // ─── 字体选择与区域覆盖 ─────────────────────────────────────
 export const fontConfig: FontSelectionConfig = {
-	// 是否启用自定义字体功能
+	// 是否启用自定义字体功能（临时禁用：当前网络无法访问 jsdelivr 字体 CDN）
 	enable: true,
 	// 当前选择的字体 CSS 变量名（对应上方 fonts 中的 cssVariable）
 	// 使用 "system" 表示系统字体（不加载任何自定义字体）

@@ -169,10 +169,12 @@ git checkout develop
 git pull --rebase origin develop
 
 # 基于当前所在分支，创建并切换到个人分支
-git checkout -b develop-xxx
+git checkout -b develop-yourname
 ```
 
 (二) 开发完成后：先提交、再同步、后推送
+
+**第一步：提交本地代码**
 
 ```bash
 # 在 IDE 中开发...
@@ -181,11 +183,40 @@ git checkout -b develop-xxx
 git add 文件名
 # 提交
 git commit -m "feat: 完成用户登录接口"
-# 同步主干最新代码。或点击 IDEA 的 Update Project... 并选择 Rebase 方式！
-git pull --rebase origin develop
-# 只推送到自己的分支
-git push origin develop-xxx
 ```
+
+**第二步：同步主干的更新（同步他人的代码）**
+
+在你开发期间，别的同事可能已经把新代码合入了主干 `release202610`。为了防止后面合并冲突太大，你需要先把主干最新的代码拉下来。
+
+```bash
+# 1. 切回主干分支（如果本地有主干分支）
+git checkout develop
+
+# 2. 拉取主干的最新代码（极其重要，一定要是最新的）或点击IDEA的Update Project
+git pull origin develop
+
+# 3. 切回你的个人分支
+git checkout develop-yourname
+
+# 4. 变基（把你的提交“插”到主干最新的代码之后）
+git rebase develop
+```
+
+> **提示**：如果这一步出现冲突（CONFLICT），不要慌。在 IDEA 里解决冲突后，执行 `git add .`，然后输入 `git rebase --continue` 继续。直到终端提示 `Successfully rebased`。
+
+**第三步：推送到远程个人分支**
+
+因为第二步的 `rebase` 改写了你本地分支的历史，所以普通 push 一定会被拒绝。
+
+```bash
+# 强制推送（推荐使用更安全的 --force-with-lease）
+git push --force-with-lease origin develop-myname
+```
+
+*(在 IDEA 中：点击 Push 按钮旁边的小箭头 -> 选择 Force Push)*
+
+**第四步：发起合并请求（Merge Request / Pull Request）**
 
 ### 三、发起合并请求
 

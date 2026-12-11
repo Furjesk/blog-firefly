@@ -104,14 +104,14 @@ const getDynamicNavBarConfig = (): NavBarConfig => {
 		// 子菜单
 		children: [
 			{
-				name: "GitHub",
-				url: "https://github.com/Furjesk",
+				name: "ShareForum",
+				url: "https://furjesk.com/ShareForum",
 				external: true,
 				icon: "fa7-brands:github",
 			},
 			{
-				name: "Gitee",
-				url: "https://gitee.com/Furjesk",
+				name: "QChat",
+				url: "https://furjesk.com/QChat",
 				external: true,
 				icon: "fa7-brands:gitee",
 			},
@@ -201,7 +201,7 @@ export const LinkPresets: Record<string, NavBarLink> = {
 		pageKey: "gallery",
 	},
 	Projects: {
-		name: "项目",
+		name: "产品-致青春",
 		url: "/projects/",
 		icon: "material-symbols:work",
 		pageKey: "projects", // 对应 siteConfig.ts 中的页面键名，用于动态显示/隐藏
